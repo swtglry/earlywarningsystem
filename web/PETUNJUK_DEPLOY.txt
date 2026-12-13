@@ -1,0 +1,17 @@
+OVERLAY DEPLOYMENT (ews_overlay_deploy.zip)
+
+SYARAT: overlay ews_overlay_ui.zip dan ews_overlay_pengiriman.zip sudah diterapkan lebih dulu.
+
+1. Ekstrak zip ini ke root proyek Laravel (timpa file yang sama).
+2. Di .env laptop isi: APP_LOCALE=id dan APP_TIMEZONE=Asia/Makassar
+3. php artisan migrate        (menambah kolom users.is_active)
+4. npm run dev  (atau npm run build)
+5. php artisan test           (tes baru belum pernah dijalankan; jika ada yang gagal, kirim pesan error-nya)
+6. Buka routes/auth.php, beri komentar pada route register (GET/POST /register) agar pendaftaran publik tertutup.
+7. Opsional: hapus folder resources/js/Pages/Profile/Partials (tidak dipakai lagi).
+
+CATATAN
+- tests/Feature/ProfileTest.php menggantikan versi bawaan Breeze.
+- Route DELETE /profile dihapus (akun tidak bisa dihapus sendiri).
+- Perintah php artisan ews:sandi-baru {email?} membuat kata sandi acak untuk akun seeder (tampil sekali).
+- Panduan hosting lengkap: DEPLOY_PANDUAN.md. Template .env server: .env.production.example.

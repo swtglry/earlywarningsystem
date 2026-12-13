@@ -1,0 +1,9 @@
+# Teruji pada Python 3.10 (batas versi hosting). Python 3.9-3.12 juga cocok.
+Flask>=3.0,<4
+scikit-learn==1.6.1      # HARUS sama dengan versi di Colab saat melatih model
+numpy>=2.0,<2.3          # seri 2.x terakhir yang mendukung Python 3.10 (cocok dengan Colab)
+pandas>=2.2,<2.4
+joblib>=1.4
+SQLAlchemy>=2.0
+PyMySQL>=1.1
+python-dotenv>=1.0

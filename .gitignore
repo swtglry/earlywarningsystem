@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+env/
+.venv/
+flask_api/venv/
+
+# Node and PHP dependencies
+node_modules/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.key
+*.pem
+auth.json
+
+# Local databases and caches
+*.sqlite
+*.sqlite3
+*.db
+*.log
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/testing/
+storage/framework/views/
+
+# Build output
+dist/
+build/
+public/build/
+public/hot/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.fleet/
+.DS_Store
+Thumbs.db

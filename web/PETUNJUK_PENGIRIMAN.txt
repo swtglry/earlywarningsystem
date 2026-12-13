@@ -1,0 +1,14 @@
+OVERLAY STATUS PENGIRIMAN (butuh overlay UI/UX ews_overlay_ui.zip sudah terpasang lebih dulu)
+
+Salin isi zip ke folder web/ (timpa file yang sama):
+  app/Models/AlertLog.php
+  app/Http/Controllers/DeliveryController.php
+  routes/ews.php                      (menambah route /pengiriman)
+  resources/js/Layouts/AuthenticatedLayout.vue   (menu baru "Status Pengiriman")
+  resources/js/Components/ui/NavIcon.vue
+  resources/js/Pages/Pengiriman/Index.vue
+  tests/Feature/Ews/DeliveryTest.php
+
+Tanpa migrasi baru (memakai tabel alert_logs yang sudah ada).
+Uji: php artisan test --filter=DeliveryTest   (7 uji), lalu php artisan test (total sekitar 76).
+Buka: http://127.0.0.1:8000/pengiriman

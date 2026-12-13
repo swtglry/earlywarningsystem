@@ -1,0 +1,16 @@
+OVERLAY UI/UX - EWS Kehadiran (sidebar kiri, menu per role)
+
+1. Ekstrak zip ini lalu salin isinya ke folder web/ (root Laravel), timpa file yang sama:
+   app/Http/Middleware/HandleInertiaRequests.php
+   resources/js/Layouts/AuthenticatedLayout.vue, GuestLayout.vue
+   resources/js/Components/LineChart.vue
+   resources/js/Components/ui/*.vue   (baru, 11 komponen)
+   resources/js/Pages/Dashboard.vue, Auth/Login.vue
+   resources/js/Pages/Absensi|Siswa|Risiko|Analitik|Notifikasi/...
+2. Jalankan:  npm run dev   (atau npm run build)
+3. Uji ulang:  php artisan test   (harus tetap hijau)
+
+Catatan:
+- Menu wali kelas ringkas (tanpa Analitik). Halaman tetap bisa dibuka lewat URL; datanya sudah dibatasi per kelas.
+- Halaman Profil bawaan Breeze tidak diubah isinya (masih berbahasa Inggris), tetapi memakai layout baru.
+- Pesan flash/error kini tampil otomatis dari layout.

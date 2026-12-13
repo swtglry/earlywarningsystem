@@ -1,0 +1,25 @@
+{
+  "info": {"name": "EWS Kehadiran - Flask API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [
+    {"key": "base", "value": "http://127.0.0.1:5000"},
+    {"key": "api_key", "value": "ganti-dengan-kunci-rahasia-anda"}
+  ],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{base}}/health"}},
+    {"name": "Predict batch (semua siswa)", "request": {
+      "method": "POST",
+      "header": [{"key": "X-API-KEY", "value": "{{api_key}}"}, {"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\n  \"tanggal_ref\": \"2026-06-05\",\n  \"include_features\": true\n}"},
+      "url": "{{base}}/predict-batch"}},
+    {"name": "Predict satu siswa", "request": {
+      "method": "POST",
+      "header": [{"key": "X-API-KEY", "value": "{{api_key}}"}, {"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{\n  \"student_id\": 1,\n  \"tanggal_ref\": \"2026-06-05\"\n}"},
+      "url": "{{base}}/predict"}},
+    {"name": "Tanpa API key (harus 401)", "request": {
+      "method": "POST",
+      "header": [{"key": "Content-Type", "value": "application/json"}],
+      "body": {"mode": "raw", "raw": "{}"},
+      "url": "{{base}}/predict-batch"}}
+  ]
+}
